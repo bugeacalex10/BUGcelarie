@@ -1,0 +1,127 @@
+{% extends "baza.html" %}
+
+{% block title %}{{ categorie.nume }} - BUGcelarie{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'produse' %}">← Inapoi la categorii</a>
+
+<h2>{{ categorie.nume }}</h2>
+
+<p>{{ categorie.descriere }}</p>
+
+<hr>
+
+<h2>Filtrare produse</h2>
+
+<form method="get" class="filtrare-form">
+
+    {{ form.non_field_errors }}
+
+    {% for field in form %}
+        <div class="filtrare-field">
+
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+
+            {{ field }}
+
+            {% if field.help_text %}
+                <small>{{ field.help_text }}</small>
+            {% endif %}
+
+            {% for error in field.errors %}
+                <p class="error">{{ error }}</p>
+            {% endfor %}
+
+        </div>
+    {% endfor %}
+
+    <div class="filtrare-field">
+        <label for="sort">Sortare</label>
+        <select name="sort" id="sort">
+            <option value="">Sortare implicita</option>
+            <option value="pret_asc" {% if request.GET.sort == "pret_asc" %}selected{% endif %}>Pret crescator</option>
+            <option value="pret_desc" {% if request.GET.sort == "pret_desc" %}selected{% endif %}>Pret descrescator</option>
+            <option value="nume" {% if request.GET.sort == "nume" %}selected{% endif %}>Nume alfabetic</option>
+        </select>
+    </div>
+
+    <button type="submit">Filtreaza</button>
+
+    <button type="button" onclick="if(confirm('Sigur doresti sa resetezi filtrele?')) window.location.href=window.location.pathname;">
+        Reseteaza filtrele
+    </button>
+
+</form>
+
+<hr>
+
+<h2>Produse din categoria {{ categorie.nume }}</h2>
+
+<div class="produse-grid grid-{{ coloane|default:3 }}">
+
+    {% for produs in produse %}
+
+        <article class="produs-card">
+
+            {% if produs.imagine %}
+                <img src="{{ produs.imagine.url }}" alt="{{ produs.nume }}">
+            {% endif %}
+
+            <h3>{{ produs.nume }}</h3>
+
+            <p><strong>Pret:</strong> {{ produs.pret }} lei</p>
+
+            <p><strong>Gramaj:</strong> {{ produs.gramaj }} g</p>
+
+            <p><strong>Origine:</strong>
+                {{ produs.origine|default:"Nespecificata" }}
+            </p>
+
+            <p><strong>Pastrare:</strong>
+                {{ produs.conditii_pastrare|default:"Nespecificate" }}
+            </p>
+
+            <h4>Ambalaje</h4>
+
+            {% for ambalaj in produs.ambalaje.all %}
+                <p>{{ ambalaj.nume }} - {{ ambalaj.material }}</p>
+            {% empty %}
+                <p>Nu sunt specificate ambalaje.</p>
+            {% endfor %}
+
+            <h4>Metode de conservare</h4>
+
+            {% for metoda in produs.metode_conservare.all %}
+                <p>{{ metoda.metoda }}</p>
+            {% empty %}
+                <p>Nu sunt specificate metode.</p>
+            {% endfor %}
+
+        </article>
+
+    {% empty %}
+
+        <p>Nu au fost gasite produse in aceasta categorie cu filtrele selectate.</p>
+
+    {% endfor %}
+
+</div>
+
+{% if produse.has_other_pages %}
+<div class="paginare">
+
+    {% if produse.has_previous %}
+        <a href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ produse.previous_page_number }}">Anterior</a>
+    {% endif %}
+
+    <span>Pagina {{ produse.number }} din {{ produse.paginator.num_pages }}</span>
+
+    {% if produse.has_next %}
+        <a href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ produse.next_page_number }}">Urmatorul</a>
+    {% endif %}
+
+</div>
+{% endif %}
+
+{% endblock %}

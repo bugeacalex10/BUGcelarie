@@ -1,0 +1,19 @@
+{% extends "baza.html" %}
+{% load static %}
+
+{% block title %}Info - BUGcelarie{% endblock %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang = "ro">
+    <head>
+        <meta charset = "UTF-8">
+        <title>Informatii despre server</title>
+    </head>
+    <body>
+        <h1>Informatii despre server</h1>
+            <p>{{ continut|safe }}</p>
+            <p>{{ request.GET.param }}</p>
+    </body>
+</html>
+{% endblock %}

@@ -1,0 +1,92 @@
+
+{% extends "baza.html" %}
+{% load static %}
+
+{% block title %}Acasa - BUGcelarie{% endblock %}
+
+{% block content %}
+
+<section class="despre-intro">
+    <h2>Bine ai venit la BUGcelarie!</h2>
+
+    <p>
+        BUGcelarie este un magazin specializat in comercializarea
+        produselor din carne, oferind clientilor o gama variata
+        de produse proaspete si de calitate.
+    </p>
+
+    <img src="{% static 'imagini/magazin.png' %}"
+         alt="Magazin BUGcelarie"
+         class="imagine-despre">
+</section>
+
+<section id="produse">
+    <h2>Produsele noastre</h2>
+
+    <p>
+        Punem la dispozitie o gama variata de produse din carne,
+        precum carne de porc, vita, pui, curcan, rata si oaie.
+    </p>
+
+    <p>
+        Produsele sunt organizate pe categorii pentru a facilita
+        alegerea acestora.
+    </p>
+
+    <a href="{% url 'produse' %}">Descopera produsele noastre</a>
+</section>
+
+<section id="calitate">
+    <h2>Calitate si prospetime</h2>
+
+    <p>
+        Acordam o atentie deosebita calitatii produselor comercializate.
+        Ne dorim sa oferim clientilor produse atent selectionate,
+        pastrate in conditii corespunzatoare.
+    </p>
+</section>
+
+<section id="producatori">
+    <h2>Producatori locali</h2>
+
+    <p>
+        Sustinem colaborarea cu producatori locali si ne dorim
+        sa promovam produse obtinute cu atentie si responsabilitate.
+    </p>
+</section>
+
+<section id="livrare">
+    <h2>Servicii oferite</h2>
+
+    <p>
+        Clientii pot consulta categoriile de produse, pot afla
+        informatii despre magazinele noastre si pot descoperi
+        ofertele disponibile.
+    </p>
+
+    <a href="{% url 'locatii' %}">Vezi locatiile magazinelor</a>
+</section>
+
+<section id="program">
+    <h2>Programul magazinelor</h2>
+
+    <p>
+        Informatiile despre programul si locatiile magazinelor
+        pot fi consultate pe pagina dedicata.
+    </p>
+
+    <a href="{% url 'locatii' %}">Consulta locatiile magazinelor</a>
+</section>
+
+<section>
+    <h2>Descopera BUGcelarie</h2>
+
+    <p>
+        Te invitam sa descoperi magazinul nostru, produsele
+        disponibile si povestea din spatele BUGcelarie.
+    </p>
+
+    <a href="{% url 'despre' %}">Afla mai multe despre noi</a>
+</section>
+
+{% endblock %}

@@ -1,0 +1,483 @@
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f5f1e8;
+    color: #26352d;
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+header {
+    min-height: 360px;
+    padding: 0;
+
+    background-image: url("imagini/bugcelarie_header.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+header h1 {
+    display: none;
+}
+
+/* MENIU PRINCIPAL */
+
+nav {
+    width: 100%;
+    background: rgba(16, 59, 43, 0.97);
+}
+
+nav > ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 12px 15px;
+
+    list-style: none;
+}
+
+nav li {
+    position: relative;
+    list-style: none;
+}
+
+nav a {
+    display: block;
+    padding: 13px 23px;
+
+    color: #fff5df;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+
+    border-radius: 8px;
+    transition: background 0.25s, color 0.25s;
+}
+
+nav > ul > li > a:hover {
+    background: #285640;
+    color: #f3dfb0;
+}
+
+nav a:focus-visible {
+    outline: 3px solid #a07c26;
+    outline-offset: 3px;
+}
+
+/* DROPDOWN */
+
+nav li ul {
+    display: none;
+
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    min-width: 230px;
+    margin: 0;
+    padding: 8px;
+
+    background: #fff;
+    border-radius: 9px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+
+    z-index: 100;
+}
+
+nav li:hover > ul,
+nav li:focus-within > ul {
+    display: block;
+}
+
+nav li ul a {
+    padding: 11px 15px;
+    color: #26352d;
+    font-size: 16px;
+    border-radius: 5px;
+}
+
+nav li ul a:hover {
+    background: #173c2d;
+    color: #fff;
+}
+
+/* CONTINUTUL PAGINILOR */
+
+main {
+    width: 90%;
+    max-width: 1250px;
+    min-height: 300px;
+
+    margin: 35px auto;
+    padding: 35px;
+
+    background: #fff;
+    border-radius: 16px;
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+}
+
+main h2 {
+    margin-top: 0;
+    margin-bottom: 22px;
+
+    color: #173c2d;
+    font-size: 30px;
+}
+
+main h3 {
+    color: #8b3038;
+    font-size: 21px;
+}
+
+main p {
+    font-size: 17px;
+    margin: 12px 0;
+}
+
+main section {
+    margin-bottom: 25px;
+    padding: 22px;
+
+    background: #faf8f2;
+    border-radius: 12px;
+}
+
+/* IMAGINI */
+
+main img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+.imagine-despre {
+    display: block;
+    width: 80%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin: 25px auto;
+}
+
+/* LINKURI */
+
+main a {
+    color: #8b3038;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+main a:hover {
+    color: #173c2d;
+    text-decoration: underline;
+}
+
+/* FOOTER */
+
+footer {
+    width: 100%;
+    margin-top: 30px;
+    padding: 15px 20px;
+
+    background: #103b2b;
+    color: #fff0cf;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px 25px;
+
+    border-top: 3px solid #a07c26;
+    font-size: 14px;
+    text-align: center;
+}
+
+footer p {
+    margin: 3px 0;
+}
+
+/* PAGINA DESPRE */
+
+.despre-intro {
+    text-align: center;
+}
+
+.despre-intro h2 {
+    font-size: 32px;
+}
+
+/* LISTE */
+
+main section ul {
+    padding-left: 25px;
+}
+
+main section li {
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+/* CATEGORII SI PRODUSE */
+
+.categorii-grid,
+.produse-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.categorie-card,
+.produs-card {
+    display: block;
+    padding: 22px;
+
+    background: #faf8f2;
+    border: 1px solid #e5dfd1;
+    border-radius: 12px;
+
+    text-decoration: none;
+    color: #26352d;
+
+    transition: 0.25s;
+}
+
+.categorie-card:hover,
+.produs-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.1);
+}
+
+.categorie-card h3,
+.produs-card h3 {
+    color: #173c2d;
+}
+
+.categorie-card span {
+    color: #8b3038;
+    font-weight: bold;
+}
+
+.produs-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+.categorie-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 9px;
+    margin-bottom: 12px;
+}
+
+/* CONTACT SI COS VIRTUAL */
+
+.contact-info,
+.contact-form,
+.cos-container {
+    background: #fffdf7;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #d8c9a7;
+    margin: 20px 0;
+}
+
+.contact-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.contact-form input,
+.contact-form textarea,
+.cos-produs input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.contact-form button,
+.cos-container button {
+    background: #174b35;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.cos-produs {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.cos-produs input {
+    width: 75px;
+}
+
+/* ISTORIC */
+
+.istoric-sectiune {
+    background: #fffdf7;
+    padding: 22px;
+    margin: 20px 0;
+    border-left: 4px solid #a07c26;
+    border-radius: 8px;
+    line-height: 1.7;
+}
+
+.istoric-sectiune h3 {
+    color: #174b35;
+    margin-top: 0;
+}
+
+/* RESPONSIVE - TABLETE */
+
+@media (max-width: 750px) {
+    header {
+        min-height: 250px;
+    }
+
+    nav > ul {
+        gap: 3px;
+    }
+
+    nav a {
+        padding: 10px 13px;
+        font-size: 16px;
+    }
+
+    nav li ul {
+        position: static;
+        width: 100%;
+    }
+
+    main {
+        width: 94%;
+        margin: 20px auto;
+        padding: 20px;
+    }
+
+    main h2 {
+        font-size: 24px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 5px;
+    }
+}
+
+/* RESPONSIVE - TELEFOANE */
+
+@media (max-width: 450px) {
+    header {
+        min-height: 210px;
+    }
+
+    nav > ul {
+        flex-direction: column;
+    }
+
+    nav > ul > li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .imagine-despre {
+        width: 100%;
+    }
+
+    .cos-produs {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.messages-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.message {
+    padding: 15px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    border-left: 5px solid;
+}
+
+.message.debug {
+    background: #e8e8e8;
+    color: #444;
+    border-color: #777;
+}
+
+.message.info {
+    background: #e3f2fd;
+    color: #0d47a1;
+    border-color: #2196f3;
+}
+
+.message.success {
+    background: #e8f5e9;
+    color: #1b5e20;
+    border-color: #4caf50;
+}
+
+.message.warning {
+    background: #fff3e0;
+    color: #e65100;
+    border-color: #ff9800;
+}
+
+.message.error {
+    background: #ffebee;
+    color: #b71c1c;
+    border-color: #f44336;
+}
+
+.grid-1 {
+    grid-template-columns: 1fr;
+}
+
+.grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}

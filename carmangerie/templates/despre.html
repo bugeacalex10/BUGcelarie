@@ -1,0 +1,54 @@
+
+{% extends "baza.html" %}
+{% load static %}
+
+{% block title %}Despre noi - BUGcelarie{% endblock %}
+
+{% block content %}
+
+<section class="despre-intro">
+    <h2>Despre BUGcelarie</h2>
+
+    <p>
+        BUGcelarie este un magazin specializat în comercializarea
+        produselor din carne, dedicat celor care apreciază calitatea,
+        prospețimea și gustul autentic.
+    </p>
+
+    <p>
+        Oferim o gamă variată de produse din carne de pui, porc,
+        vită, oaie, curcan și rață, provenite de la producători locali.
+    </p>
+
+    <img src="{% static 'imagini/despre.jpg' %}"
+         alt="Produse proaspete BUGcelarie"
+         class="imagine-despre">
+</section>
+
+<section>
+    <h2>Misiunea noastră</h2>
+
+    <p>
+        Misiunea BUGcelariei este să ofere clienților produse de calitate,
+        atent selecționate, și informații clare despre proveniența,
+        gramajul și condițiile de păstrare ale acestora.
+    </p>
+
+    <p>
+        Ne dorim să construim relații de încredere cu clienții
+        și cu producătorii locali.
+    </p>
+</section>
+
+<section>
+    <h2>Valorile noastre</h2>
+
+    <ul>
+        <li>Calitatea produselor comercializate.</li>
+        <li>Prospețimea și păstrarea corespunzătoare a produselor.</li>
+        <li>Transparența informațiilor oferite clienților.</li>
+        <li>Respectul față de clienți și producători.</li>
+    </ul>
+</section>
+
+{% endblock %}

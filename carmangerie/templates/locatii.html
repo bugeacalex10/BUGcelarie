@@ -1,0 +1,21 @@
+
+{% extends "baza.html" %}
+
+{% block title %}Locațiile noastre - BUGcelarie{% endblock %}
+
+{% block content %}
+<h2>Locațiile magazinelor BUGcelarie</h2>
+
+<p>Ne găsești în următoarele locații:</p>
+
+{% for magazin in magazine %}
+    <section>
+        <h3>{{ magazin.denumire }}</h3>
+        <p><strong>Adresă:</strong> {{ magazin.adresa }}</p>
+        <p><strong>Program:</strong> {{ magazin.program }}</p>
+        <p><strong>Telefon:</strong> {{ magazin.telefon|default:"Nedisponibil" }}</p>
+    </section>
+{% empty %}
+    <p>Momentan nu există locații înregistrate.</p>
+{% endfor %}
+{% endblock %}

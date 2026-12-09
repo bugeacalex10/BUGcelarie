@@ -1,0 +1,37 @@
+{% extends "baza.html" %}
+
+{% block title %}Contact - BUGcelarie{% endblock %}
+
+{% block content %}
+<h2>Contactează-ne</h2>
+
+<div class="contact-info">
+    <h3>Date de contact</h3>
+    <p><strong>Telefon:</strong> 0722 000 000</p>
+    <p><strong>Email:</strong> contact@bugcelarie.ro</p>
+    <p><strong>Adresă:</strong> București, România</p>
+    <p><strong>Program:</strong> Luni - Sâmbătă, 08:00 - 20:00</p>
+</div>
+
+<div class="contact-form">
+    <h3>Trimite-ne un mesaj</h3>
+
+    <form>
+        {% csrf_token %}
+
+        <label>Nume:</label>
+        <input type="text" placeholder="Numele tău" required>
+
+        <label>Email:</label>
+        <input type="email" placeholder="Adresa ta de email" required>
+
+        <label>Subiect:</label>
+        <input type="text" placeholder="Subiectul mesajului">
+
+        <label>Mesaj:</label>
+        <textarea rows="5" placeholder="Scrie mesajul tău..." required></textarea>
+
+        <button type="submit">Trimite mesajul</button>
+    </form>
+</div>
+{% endblock %}

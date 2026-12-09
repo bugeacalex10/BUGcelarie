@@ -1,0 +1,79 @@
+
+{% extends "baza.html" %}
+
+{% block title %}Coș virtual - BUGcelarie{% endblock %}
+
+{% block content %}
+<h2>Coșul meu virtual</h2>
+<p>Acesta este un exemplu demonstrativ de coș de cumpărături.</p>
+
+<div class="cos-container">
+    <div class="cos-produs">
+        <div>
+            <h3>Piept de pui</h3>
+            <p>32 lei / kg</p>
+        </div>
+        <input type="number" min="0" step="1" value="1"
+               class="cantitate" data-pret="32">
+        <span class="subtotal">32 lei</span>
+    </div>
+
+    <div class="cos-produs">
+        <div>
+            <h3>Cotlet de porc</h3>
+            <p>38 lei / kg</p>
+        </div>
+        <input type="number" min="0" step="1" value="1"
+               class="cantitate" data-pret="38">
+        <span class="subtotal">38 lei</span>
+    </div>
+
+    <div class="cos-produs">
+        <div>
+            <h3>Carne tocată de vită</h3>
+            <p>45 lei / kg</p>
+        </div>
+        <input type="number" min="0" step="1" value="1"
+               class="cantitate" data-pret="45">
+        <span class="subtotal">45 lei</span>
+    </div>
+
+    <hr>
+
+    <h3>Total: <span id="total">115</span> lei</h3>
+    <button type="button" onclick="golesteCos()">Golește coșul</button>
+</div>
+
+<script>
+    function calculeazaTotal() {
+        let total = 0;
+
+        document.querySelectorAll(".cos-produs").forEach(produs => {
+            const input = produs.querySelector(".cantitate");
+            const pret = Number(input.dataset.pret);
+            const cantitate = Math.max(0, Number(input.value) || 0);
+            const subtotal = pret * cantitate;
+
+            produs.querySelector(".subtotal").textContent =
+                subtotal.toFixed(2) + " lei";
+
+            total += subtotal;
+        });
+
+        document.getElementById("total").textContent =
+            total.toFixed(2);
+    }
+
+    function golesteCos() {
+        document.querySelectorAll(".cantitate").forEach(input => {
+            input.value = 0;
+        });
+
+        calculeazaTotal();
+    }
+
+    document.querySelectorAll(".cantitate").forEach(input => {
+        input.addEventListener("input", calculeazaTotal);
+    });
+</script>
+{% endblock %}
