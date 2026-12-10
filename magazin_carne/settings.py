@@ -91,8 +91,8 @@ DATABASES = {
                 'options': '-c search_path=django,public' # schema din cadrul bazei de date (în acest caz, "django")
         },
         'NAME': 'carmangerie',     # un string cu numele bazei de date
-        'USER': 'ambicepsmare',      # username-ul pentru conexiunea la baza de date
-        'PASSWORD': 'alecz3280',  # parola userului creat în baza de date, cu care ne vom conecta
+        'USER': '####',      # username-ul pentru conexiunea la baza de date
+        'PASSWORD': '####',  # parola userului creat în baza de date, cu care ne vom conecta
         'HOST': 'localhost',  # IP-ul serverului bazei de date (poate fi și localhost)
         'PORT': '3280',       # portul pentru PostgreSQL (pe care l-ați setat la instalare; portul implicit e 5432
     }
